@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  # Placeholder for PostgreSQL service
+  db:
+    image: postgres:15-alpine
+    container_name: kalpforge-db
+    environment:
+      POSTGRES_DB: kalpforge
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: devpassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # Placeholder for Backend (Flask API)
+  # backend:
+  #   build: ./backend
+  #   ports:
+  #     - "5000:5000"
+  #   environment:
+  #     - FLASK_ENV=production
+  #     - DATABASE_URL=postgresql://postgres:devpassword@db:5432/kalpforge
+  #   depends_on:
+  #     - db
+
+  # Placeholder for Frontend (Vite App)
+  # frontend:
+  #   build: ./frontend
+  #   ports:
+  #     - "3000:3000"
+
+volumes:
+  pgdata:
