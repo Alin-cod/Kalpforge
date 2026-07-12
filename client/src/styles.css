@@ -1,0 +1,203 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * KalpForge — a premium collectible studio.
+ * Dark, cinematic, editorial. Restrained luxury palette.
+ * Modern, timeless. Not a mythology museum.
+ */
+
+@theme inline {
+  --font-serif: "Fraunces", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ivory: var(--ivory);
+  --color-charcoal: var(--charcoal);
+  --color-slate-deep: var(--slate-deep);
+  --color-gold: var(--gold);
+  --color-gold-muted: var(--gold-muted);
+  --color-crimson: var(--crimson);
+  --color-stone: var(--stone);
+}
+
+:root {
+  /* KalpForge palette — restrained luxury, dark-first */
+  --charcoal: #0F1115;         /* background */
+  --slate-deep: #171A21;       /* secondary surfaces */
+  --ivory: #F4F1EB;            /* primary text */
+  --gold: #C7A35A;             /* aged gold, used sparingly */
+  --gold-muted: #8E7642;
+  --crimson: #8B3A3A;          /* deep crimson, subtle highlights */
+  --stone: #8B8F98;            /* muted text on dark */
+
+  /* Per-collection accent — override on <section data-accent="..."> */
+  --collection-accent: var(--gold);
+
+  --background: var(--charcoal);
+  --foreground: var(--ivory);
+
+  --card: var(--slate-deep);
+  --card-foreground: var(--ivory);
+  --popover: var(--slate-deep);
+  --popover-foreground: var(--ivory);
+
+  --primary: var(--ivory);
+  --primary-foreground: var(--charcoal);
+  --secondary: var(--slate-deep);
+  --secondary-foreground: var(--ivory);
+  --muted: #1F232B;
+  --muted-foreground: var(--stone);
+  --accent: var(--gold);
+  --accent-foreground: var(--charcoal);
+  --destructive: var(--crimson);
+  --destructive-foreground: var(--ivory);
+
+  --border: rgba(244, 241, 235, 0.10);
+  --input: rgba(244, 241, 235, 0.14);
+  --ring: var(--gold);
+
+  --radius: 2px;
+
+  color-scheme: dark;
+}
+
+/* Optional per-collection accent hooks — future collections plug in here */
+[data-collection="mahabharata"] { --collection-accent: var(--gold); }
+[data-collection="cinema"]      { --collection-accent: #E8B44C; }
+[data-collection="history"]     { --collection-accent: #B08A5B; }
+[data-collection="folklore"]    { --collection-accent: #A7623E; }
+[data-collection="space"]       { --collection-accent: #6E7BB0; }
+[data-collection="original"]    { --collection-accent: var(--crimson); }
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; background: var(--charcoal); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--ivory);
+  }
+  ::selection { background: var(--gold); color: var(--charcoal); }
+}
+
+/* Utility: eyebrow micro-label */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--stone);
+  font-weight: 500;
+}
+
+@utility eyebrow-gold {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--collection-accent);
+  font-weight: 500;
+}
+
+/* Hairline divider */
+@utility rule-gold {
+  display: inline-block;
+  width: 2.5rem;
+  height: 1px;
+  background: var(--collection-accent);
+  vertical-align: middle;
+}
+
+/* Subtle fade-in */
+@utility fade-up {
+  animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Cinematic image treatment — subtle, no sepia */
+@utility image-cinematic {
+  filter: contrast(1.02) saturate(0.92);
+}
+
+/* Underline link — refined */
+@utility link-refined {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  transition: color 400ms ease;
+}
+@utility link-refined-underline {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  transition: color 400ms ease;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1px;
+    background: var(--collection-accent);
+    transform-origin: left;
+    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  &:hover { color: var(--collection-accent); }
+  &:hover::after { transform: scaleX(0.6); }
+}
+
+/* Curated card hover — for collectible cards */
+@utility card-collectible {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--slate-deep);
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover { transform: translateY(-4px); }
+}
